@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Analyze email headers: delivery path, SPF/DKIM/DMARC and spam filter verdicts. Runs entirely in your browser.">
+    <title>Mail Header Analyzer · Tools</title>
+    <link rel="icon" href="/favicon-mail.svg" type="image/svg+xml">
+    <script type="module" src="/src/mail-header/main.ts"></script>
+</head>
+<body>
+    <!-- site:header -->
+
+    <main class="container">
+        <div class="page-head">
+            <h1>Mail Header Analyzer</h1>
+            <p>Delivery path, SPF/DKIM/DMARC and Microsoft 365 spam filter verdicts at a glance.</p>
+        </div>
+
+        <section class="card input-card">
+            <label for="headers" class="input-label">Paste message headers</label>
+            <p class="muted small input-help">
+                Outlook: open the message → File → Properties → “Internet headers”.
+                Outlook on the web: ⋯ → View → View message details. You can also drop an .eml file here.
+            </p>
+            <textarea id="headers" class="input mono" rows="10" spellcheck="false" autocomplete="off" placeholder="Received: from …&#10;Authentication-Results: …&#10;From: …"></textarea>
+            <div class="input-actions">
+                <button class="btn btn-primary" id="analyze" type="button">Analyze</button>
+                <button class="btn" id="sample" type="button">Load example</button>
+                <button class="btn" id="clear" type="button" hidden>Clear</button>
+                <span class="muted small hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> · All data stays in your browser</span>
+            </div>
+        </section>
+
+        <section id="results" hidden>
+            <div class="results-bar">
+                <h2 class="results-title">Result</h2>
+                <div class="results-actions">
+                    <button class="btn" id="copy-report" type="button" data-icon="copy">Copy report</button>
+                    <button class="btn" id="dl-md" type="button" data-icon="download">Markdown</button>
+                    <button class="btn" id="dl-json" type="button" data-icon="download">JSON</button>
+                    <button class="btn" id="print" type="button" data-icon="print">Print / PDF</button>
+                </div>
+            </div>
+            <div id="output"></div>
+        </section>
+    </main>
+
+    <!-- site:footer
+        Based on the <a href="https://github.com/microsoft/MHA" target="_blank" rel="noopener noreferrer">Message Header Analyzer</a> by Microsoft (MIT license).
+        No telemetry, no external resources – the analysis runs entirely in your browser.
+    -->
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="IPv4 and IPv6 subnet calculator with subnet splitting and a VLSM planner. Runs entirely in your browser.">
+  <title>IP Subnet Calculator · Tools</title>
+  <link rel="icon" href="/favicon-subnet.svg" type="image/svg+xml">
+  <script type="module" src="/src/subnet/app.js"></script>
+</head>
+<body>
+  <!-- site:header -->
+
+  <main class="site-container">
+    <div class="page-head">
+      <h1>IP Subnet Calculator</h1>
+      <p>IPv4 &amp; IPv6 · Subnetting · VLSM planning</p>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-calc" aria-controls="panel-calc" aria-selected="true">Subnet Calculator</button>
+      <button type="button" role="tab" id="tab-vlsm" aria-controls="panel-vlsm" aria-selected="false">VLSM Planner</button>
+    </nav>
+
+    <!-- Subnet calculator -->
+    <section id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+      <div class="card">
+        <div class="inputrow">
+          <div>
+            <label for="q" class="lbl">IP address <em>(optionally with /prefix or mask)</em></label>
+            <input id="q" class="field" type="text" spellcheck="false" autocomplete="off" autofocus
+                   placeholder="e.g. 192.168.1.10/24 · 10.0.0.1 255.255.0.0 · 2001:db8::1/48">
+          </div>
+          <div>
+            <label for="mask" class="lbl">Subnet mask</label>
+            <select id="mask" class="field mask"></select>
+          </div>
+        </div>
+        <div class="examples">
+          <span>Examples:</span>
+          <button type="button" class="chip" data-ex="192.168.1.10/24">192.168.1.10/24</button>
+          <button type="button" class="chip" data-ex="10.20.30.40 255.255.240.0">10.20.30.40 255.255.240.0</button>
+          <button type="button" class="chip" data-ex="172.16.5.1/30">172.16.5.1/30</button>
+          <button type="button" class="chip" data-ex="2001:db8:abcd:12::1/48">2001:db8:abcd:12::1/48</button>
+        </div>
+        <p id="msg" class="msg" role="status"></p>
+      </div>
+
+      <div id="result" hidden>
+        <div class="card">
+          <h2>Result</h2>
+          <dl id="info" class="info"></dl>
+        </div>
+
+        <div class="card">
+          <h2>Binary representation</h2>
+          <p class="legend"><span class="sw net"></span> Network bits <span class="sw host"></span> Host bits</p>
+          <div id="binary" class="binary"></div>
+        </div>
+
+        <div class="card" id="split">
+          <div class="cardhead">
+            <h2>Split into subnets</h2>
+            <div class="controls">
+              <label for="newprefix">Split into</label>
+              <select id="newprefix" class="field small"></select>
+              <button type="button" id="csv" class="btn ghost">Export CSV</button>
+            </div>
+          </div>
+          <p id="splitinfo" class="hint"></p>
+          <div class="tablewrap"><table id="splittable" class="tbl"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VLSM -->
+    <section id="panel-vlsm" role="tabpanel" aria-labelledby="tab-vlsm" hidden>
+      <div class="card">
+        <div class="vgrid">
+          <div>
+            <label for="vbase" class="lbl">Base network (IPv4)</label>
+            <input id="vbase" class="field" type="text" spellcheck="false" autocomplete="off" value="192.168.0.0/22">
+            <p class="hint">The largest requirement is allocated first; blocks are aligned automatically.</p>
+          </div>
+          <div>
+            <label for="vreq" class="lbl">Requirements – one subnet per line: <em>name hosts</em></label>
+            <textarea id="vreq" class="field" rows="7" spellcheck="false">Office 200
+Servers 60
+Guest WiFi 120
+Printers 10
+Management 25
+Transfer link 2</textarea>
+          </div>
+        </div>
+        <p id="vmsg" class="msg" role="status"></p>
+      </div>
+      <div id="vout"></div>
+    </section>
+  </main>
+
+  <!-- site:footer
+    All calculations run locally in your browser – no data is sent anywhere.
+  -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+</body>
+</html>

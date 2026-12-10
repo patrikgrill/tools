@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Small, private network and email tools that run entirely in your browser.">
+    <title>Tools</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <script type="module" src="/src/home/main.ts"></script>
+</head>
+<body>
+    <!-- site:header -->
+
+    <main class="site-container">
+        <div class="page-head home-head">
+            <h1>Tools</h1>
+            <p>Small network and email helpers. Everything runs locally in your browser – nothing is uploaded, nothing is tracked.</p>
+        </div>
+
+        <div class="tool-grid">
+            <a class="tool-card" href="/mail-header/">
+                <span class="tool-icon tool-icon-mail" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+                </span>
+                <span class="tool-body">
+                    <span class="tool-title">Mail Header Analyzer</span>
+                    <span class="tool-desc">Paste message headers and see the delivery path, SPF, DKIM and DMARC results and the Microsoft 365 spam filter verdict, with an overall rating.</span>
+                    <span class="tool-tags"><span>SPF · DKIM · DMARC</span><span>Hop timeline</span><span>Markdown / JSON export</span></span>
+                </span>
+            </a>
+
+            <a class="tool-card" href="/subnet/">
+                <span class="tool-icon tool-icon-net" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h16v5H4z"/><path d="M4 13h7v3H4z"/><path d="M13 13h7v3h-7z"/><path d="M4 19h3v1H4z"/><path d="M9 19h3v1H9z"/><path d="M14 19h2.5v1H14z"/><path d="M18.5 19H20v1h-1.5z"/></svg>
+                </span>
+                <span class="tool-body">
+                    <span class="tool-title">IP Subnet Calculator</span>
+                    <span class="tool-desc">Calculate IPv4 and IPv6 networks, masks, host ranges and binary views, split networks into subnets and plan VLSM allocations.</span>
+                    <span class="tool-tags"><span>IPv4 &amp; IPv6</span><span>Subnet split</span><span>VLSM planner</span></span>
+                </span>
+            </a>
+        </div>
+    </main>
+
+    <!-- site:footer
+        No cookies, no telemetry, no external resources.
+    -->
+</body>
+</html>

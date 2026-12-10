@@ -1,0 +1,146 @@
+/* Shared site styles for tools.patriks.cloud
+   Slate Professional: #F5F7FA background, #1E3A5F main, #1F2933 text, #14B8A6 accent */
+:root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --surface-2: #eef2f6;
+    --border: #dde3ea;
+    --text: #1f2933;
+    --muted: #5b6878;
+    --primary: #1e3a5f;
+    --primary-contrast: #ffffff;
+    --accent: #14b8a6;
+    --accent-strong: #0f8f82;
+    --link: #1e5a99;
+
+    --pass: #15803d;
+    --pass-bg: #e8f6ee;
+    --info: #3b6ea8;
+    --info-bg: #eaf1fa;
+    --warn: #b45309;
+    --warn-bg: #fdf3e3;
+    --fail: #c62828;
+    --fail-bg: #fdecec;
+
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06);
+    --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+    color-scheme: light;
+}
+
+/* Dark theme: explicit choice, or system preference when nothing is stored */
+:root[data-theme="dark"] {
+    --bg: #0f1722;
+    --surface: #17212e;
+    --surface-2: #1e2a39;
+    --border: #2a3849;
+    --text: #e4e9f0;
+    --muted: #93a1b3;
+    --primary: #6f9fd8;
+    --primary-contrast: #0f1722;
+    --accent: #2dd4bf;
+    --accent-strong: #5eead4;
+    --link: #8cb8ec;
+
+    --pass: #4ade80;
+    --pass-bg: rgba(74, 222, 128, 0.12);
+    --info: #7fb0eb;
+    --info-bg: rgba(127, 176, 235, 0.12);
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, 0.12);
+    --fail: #f87171;
+    --fail-bg: rgba(248, 113, 113, 0.13);
+    --shadow: none;
+    color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #0f1722;
+        --surface: #17212e;
+        --surface-2: #1e2a39;
+        --border: #2a3849;
+        --text: #e4e9f0;
+        --muted: #93a1b3;
+        --primary: #6f9fd8;
+        --primary-contrast: #0f1722;
+        --accent: #2dd4bf;
+        --accent-strong: #5eead4;
+        --link: #8cb8ec;
+    
+        --pass: #4ade80;
+        --pass-bg: rgba(74, 222, 128, 0.12);
+        --info: #7fb0eb;
+        --info-bg: rgba(127, 176, 235, 0.12);
+        --warn: #fbbf24;
+        --warn-bg: rgba(251, 191, 36, 0.12);
+        --fail: #f87171;
+        --fail-bg: rgba(248, 113, 113, 0.13);
+        --shadow: none;
+        color-scheme: dark;
+    }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 var(--font);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+body > main { flex: 1 0 auto; width: 100%; }
+
+.site-container { max-width: 1180px; margin: 0 auto; padding: 0 20px; width: 100%; }
+
+/* ---------- Site header ---------- */
+.site-header { background: var(--primary); color: #fff; }
+:root[data-theme="dark"] .site-header { background: #132235; border-bottom: 1px solid var(--border); }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .site-header { background: #132235; border-bottom: 1px solid var(--border); }
+}
+.site-header-inner { display: flex; align-items: center; gap: 20px; height: 58px; }
+.site-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 650; font-size: 1.08rem; letter-spacing: 0.01em; text-decoration: none; }
+.site-brand:hover { text-decoration: none; }
+.site-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: rgba(255, 255, 255, 0.12); color: #14b8a6; }
+.site-mark svg { width: 20px; height: 20px; }
+.site-nav { display: flex; gap: 4px; margin-right: auto; overflow-x: auto; scrollbar-width: none; }
+.site-nav-short { display: none; }
+.site-nav a {
+    color: rgba(255, 255, 255, 0.78); text-decoration: none; white-space: nowrap;
+    padding: 6px 12px; border-radius: 7px; font-weight: 600; font-size: 0.92rem;
+}
+.site-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); text-decoration: none; }
+.site-nav a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, 0.16); }
+.site-icon-btn {
+    display: grid; place-items: center; flex: none;
+    width: 36px; height: 36px; padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px;
+    background: transparent; color: #fff; cursor: pointer;
+}
+.site-icon-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.site-icon-btn:focus-visible, .site-nav a:focus-visible, .site-brand:focus-visible { outline: 2px solid #14b8a6; outline-offset: 2px; }
+.site-icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Page heading ---------- */
+.page-head { padding: 26px 0 4px; }
+.page-head h1 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.page-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Site footer ---------- */
+.site-footer { padding: 8px 0 32px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+.site-footer a { color: var(--link); }
+
+@media (max-width: 640px) {
+    .site-header-inner { gap: 10px; }
+    .site-brand-name { display: none; }
+    .site-nav a { padding: 6px 9px; }
+    .site-nav-long { display: none; }
+    .site-nav-short { display: inline; }
+}
+@media print {
+    .site-header, .site-footer { display: none !important; }
+}

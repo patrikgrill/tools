@@ -1,0 +1,61 @@
+/* Start page (site tokens come from ../shared/site.css) */
+.home-head { padding: 40px 0 22px; max-width: 720px; }
+.home-head h1 { font-size: 2rem; }
+.home-head p { font-size: 1.02rem; line-height: 1.55; }
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+    padding-bottom: 32px;
+}
+
+.tool-card {
+    display: flex;
+    gap: 16px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
+}
+.tool-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.tool-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.tool-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: #1e3a5f;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+.tool-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tool-icon-mail svg path:last-child { stroke: #14b8a6; }
+.tool-icon-net svg path:first-child { stroke: #14b8a6; }
+
+.tool-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tool-title { font-size: 1.1rem; font-weight: 650; }
+.tool-desc { color: var(--muted); font-size: 0.93rem; line-height: 1.5; }
+.tool-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tool-tags span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+}
+
+@media (max-width: 520px) {
+    .home-head { padding-top: 26px; }
+    .home-head h1 { font-size: 1.6rem; }
+    .tool-grid { grid-template-columns: 1fr; }
+    .tool-card { padding: 18px; }
+}
