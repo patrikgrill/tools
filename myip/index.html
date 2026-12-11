@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Show your public IPv4 and IPv6 address and what your browser reveals to websites. Plain-text endpoint for scripts.">
+    <title>What's my IP · Tools</title>
+    <link rel="icon" href="/favicon-myip.svg" type="image/svg+xml">
+    <script type="module" src="/src/myip/main.ts"></script>
+</head>
+<body>
+    <!-- site:header -->
+
+    <main class="site-container">
+        <div class="page-head">
+            <h1>What's my IP</h1>
+            <p>Your public IP address as seen by this server, plus what your browser tells every website.</p>
+        </div>
+
+        <section class="ip-hero" id="hero" aria-live="polite">
+            <div class="ip-main">
+                <div class="ip-kicker" id="hero-kicker">Your public IP address</div>
+                <div class="ip-value mono" id="hero-ip">…</div>
+                <div class="ip-badges" id="hero-badges"></div>
+                <p class="ip-error" id="hero-error" hidden></p>
+            </div>
+            <div class="ip-actions">
+                <button class="btn btn-primary" id="copy-ip" type="button" disabled>Copy</button>
+                <a class="btn" id="subnet-link" href="/subnet/" hidden>Open in Subnet Calculator</a>
+            </div>
+        </section>
+
+        <div class="grid-2">
+            <section class="card">
+                <h2>Connectivity</h2>
+                <table class="kv">
+                    <tbody>
+                        <tr><th>IPv4</th><td><span class="ipcell"><span class="dot" id="v4-dot"></span><span class="mono wrap" id="v4-ip">checking …</span></span></td></tr>
+                        <tr><th>IPv6</th><td><span class="ipcell"><span class="dot" id="v6-dot"></span><span class="mono wrap" id="v6-ip">checking …</span></span></td></tr>
+                        <tr><th>Used for this page</th><td id="preferred">–</td></tr>
+                    </tbody>
+                </table>
+                <p class="muted small">IPv4 and IPv6 are checked separately via Cloudflare’s trace service (<span class="mono">1.1.1.1</span> and <span class="mono">2606:4700:4700::1111</span>), which this site runs behind anyway. Nothing but the request itself is sent.</p>
+            </section>
+
+            <section class="card">
+                <h2>Your browser</h2>
+                <table class="kv">
+                    <tbody id="browser-info"></tbody>
+                </table>
+                <p class="muted small">Read locally by this page; every website can see these values.</p>
+            </section>
+        </div>
+
+        <section class="card">
+            <h2>Command line</h2>
+            <p class="muted small">Plain text for scripts. Click a command to copy it.</p>
+            <div class="cli" id="cli"></div>
+        </section>
+    </main>
+
+    <!-- site:footer
+        Your address is only shown to you. Nothing is stored beyond the normal web server log.
+    -->
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -19,7 +19,8 @@ LABEL org.opencontainers.image.title="Tools" \
       org.opencontainers.image.licenses="MIT"
 
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
-COPY docker/security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY docker/security-headers.conf docker/security-headers-myip.conf docker/headers-common.conf \
+     docker/real-ip.conf docker/ip-endpoint.conf /etc/nginx/snippets/
 COPY --from=build /app/dist /usr/share/nginx/html
 
 # Runs as user "nginx" (uid 101) on port 8080, no root needed.

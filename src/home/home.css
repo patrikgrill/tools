@@ -39,6 +39,7 @@
 .tool-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .tool-icon-mail svg path:last-child { stroke: #14b8a6; }
 .tool-icon-net svg path:first-child { stroke: #14b8a6; }
+.tool-icon-ip svg circle { stroke: #14b8a6; }
 
 .tool-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .tool-title { font-size: 1.1rem; font-weight: 650; }

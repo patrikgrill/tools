@@ -3,8 +3,10 @@ services:
     build: .
     image: tools:latest
     container_name: tools
+    # Only reachable from this host (for cloudflared running on the host). If cloudflared runs
+    # as a container in the same Docker network, the ports section can be removed entirely.
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     restart: unless-stopped
     # Hardening: nothing in the container needs to write except nginx temp files.
     read_only: true
@@ -14,5 +16,8 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    # Own list of trusted addresses for cloudflared (see docker/real-ip.conf):
+    # volumes:
+    #   - ./real-ip.conf:/etc/nginx/snippets/real-ip.conf:ro
     mem_limit: 128m
     pids_limit: 100
